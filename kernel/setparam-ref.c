@@ -294,6 +294,8 @@ gotoblas_t TABLE_NAME = {
   ssymm_outcopyTS, ssymm_oltcopyTS,
 #endif
   ssymm_outcopyTS, ssymm_oltcopyTS,
+#endif
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1)
 #ifndef NO_LAPACK
   sneg_tcopyTS, slaswp_ncopyTS,
 #else
@@ -1003,7 +1005,7 @@ static void init_parameter(void) {
   TABLE_NAME.sbgemm_p = SBGEMM_DEFAULT_P;
   TABLE_NAME.bgemm_p = BGEMM_DEFAULT_P;
 #endif
-#if (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
@@ -1020,7 +1022,7 @@ static void init_parameter(void) {
   TABLE_NAME.sbgemm_q = SBGEMM_DEFAULT_Q;
   TABLE_NAME.bgemm_q = BGEMM_DEFAULT_Q;
 #endif
-#if BUILD_SINGLE == 1 || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_q = SGEMM_DEFAULT_Q;
 #endif
 #if BUILD_DOUBLE== 1 || (BUILD_COMPLEX16==1)
@@ -1584,7 +1586,7 @@ static void init_parameter(void) {
   TABLE_NAME.shgemm_p = SHGEMM_DEFAULT_P;
   TABLE_NAME.shgemm_q = SHGEMM_DEFAULT_Q;
 #endif
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_q = SGEMM_DEFAULT_Q;
 #endif
 #if  (BUILD_DOUBLE==1) || (BUILD_COMPLEX16)
@@ -1625,7 +1627,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Katmai, Coppermine, Banias, Athlon\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p =  64 * (l2 >> 7);
 #endif
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
@@ -1649,7 +1651,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Northwood\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p =  96 * (l2 >> 7);
 #endif
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
@@ -1673,7 +1675,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Atom\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = 256;
 #endif
 #if BUILD_DOUBLE ==1 || (BUILD_COMPLEX16==1)
@@ -1697,7 +1699,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Prescott\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p =  56 * (l2 >> 7);
 #endif
 #if BUILD_DOUBLE ==1  || (BUILD_COMPLEX16==1)
@@ -1721,7 +1723,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Core2\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p =  92 * (l2 >> 9) + 8;
 #endif
 #if BUILD_DOUBLE==1 || (BUILD_COMPLEX16==1)
@@ -1745,7 +1747,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Penryn\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p =  42 * (l2 >> 9) + 8;
 #endif
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
@@ -1769,7 +1771,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Dunnington\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p =  42 * (l2 >> 9) + 8;
 #endif
 #if BUILD_DOUBLE ==1 || (BUILD_COMPLEX16==1)
@@ -1794,7 +1796,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Nehalem\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1818,7 +1820,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Sandybridge\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1842,7 +1844,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Haswell\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if (BUILD_DOUBLE==1) || (BUILD_COMPLEX16)
@@ -1866,7 +1868,7 @@ static void init_parameter(void) {
   fprintf(stderr, "SkylakeX\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1891,7 +1893,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Opteron\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = 224 +  56 * (l2 >> 7);
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1915,7 +1917,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Barcelona\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1939,7 +1941,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Bobcate\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1963,7 +1965,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Bulldozer\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -1987,7 +1989,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Excavator\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -2012,7 +2014,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Piledriver\n");
 #endif
 
-#if (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -2036,7 +2038,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Steamroller\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
@@ -2060,7 +2062,7 @@ static void init_parameter(void) {
   fprintf(stderr, "Zen\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if (BUILD_DOUBLE==1) || (BUILD_COMPLEX16==1)
@@ -2085,7 +2087,7 @@ static void init_parameter(void) {
   fprintf(stderr, "NANO\n");
 #endif
 
-#if  (BUILD_SINGLE==1) || (BUILD_COMPLEX==1)
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1) || (BUILD_COMPLEX==1)
   TABLE_NAME.sgemm_p = SGEMM_DEFAULT_P;
 #endif
 #if  (BUILD_DOUBLE==1) || (BUILD_COMPLEX16==1)
@@ -2147,7 +2149,7 @@ static void init_parameter(void) {
         cpuid(7, &cpuid7_eax, &cpuid7_ebx, &cpuid7_ecx, &cpuid7_edx);
         
         if (cpuid7_ebx & (1 << 16)) { // avx512 - Zen 4, 5
-#if BUILD_SINGLE == 1
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1)
             TABLE_NAME.sgemm_p = 384;
             TABLE_NAME.sgemm_q = 512;
 #endif
@@ -2169,7 +2171,7 @@ static void init_parameter(void) {
 }
 #endif
 
-#if BUILD_SINGLE == 1
+#if (BUILD_SINGLE==1) || (BUILD_DOUBLE==1)
   TABLE_NAME.sgemm_p = ((TABLE_NAME.sgemm_p + SGEMM_DEFAULT_UNROLL_M - 1)/SGEMM_DEFAULT_UNROLL_M) * SGEMM_DEFAULT_UNROLL_M;
 #endif
 #if BUILD_DOUBLE== 1
