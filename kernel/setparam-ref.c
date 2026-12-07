@@ -454,7 +454,7 @@ gotoblas_t TABLE_NAME = {
 
 #endif
 
-#if (BUILD_COMPLEX)
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   0, 0, 0,
   CGEMM_DEFAULT_UNROLL_M, CGEMM_DEFAULT_UNROLL_N,
 #ifdef CGEMM_DEFAULT_UNROLL_MN
@@ -462,23 +462,24 @@ gotoblas_t TABLE_NAME = {
 #else
  MAX(CGEMM_DEFAULT_UNROLL_M, CGEMM_DEFAULT_UNROLL_N),
 #endif
+#endif
 #if (BUILD_COMPLEX)
   camax_kTS, camin_kTS,
 #endif
-#if (BUILD_COMPLEX)
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   icamax_kTS,
 #endif
 #if (BUILD_COMPLEX)
   icamin_kTS,
   cnrm2_kTS, casum_kTS, csum_kTS,
 #endif
-#if (BUILD_COMPLEX)
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   ccopy_kTS, cdotu_kTS, cdotc_kTS,
 #endif
 #if (BUILD_COMPLEX)
  csrot_kTS,
 #endif
-#if (BUILD_COMPLEX)
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   caxpy_kTS,
   caxpyc_kTS,
   cscal_kTS,
@@ -500,17 +501,25 @@ gotoblas_t TABLE_NAME = {
   NULL,
 #endif
 #endif
+#endif
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   cgemm_kernel_nTS, cgemm_kernel_lTS, cgemm_kernel_rTS, cgemm_kernel_bTS,
   cgemm_betaTS,
+#endif
+#if (BUILD_COMPLEX)
   csymm_kernel_nTS, csymm_kernel_lTS, csymm_kernel_rTS, csymm_kernel_bTS,
   ctrmm_gemm_kernel_nTS, ctrmm_gemm_kernel_lTS, ctrmm_gemm_kernel_rTS, ctrmm_gemm_kernel_bTS,
+#endif
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
 #if CGEMM_DEFAULT_UNROLL_M != CGEMM_DEFAULT_UNROLL_N
   cgemm_incopyTS, cgemm_itcopyTS,
 #else
   cgemm_oncopyTS, cgemm_otcopyTS,
 #endif
   cgemm_oncopyTS, cgemm_otcopyTS,
+#endif
 
+#if (BUILD_COMPLEX)
 #ifdef SMALL_MATRIX_OPT
   cgemm_small_matrix_permitTS,
   cgemm_small_kernel_nnTS, cgemm_small_kernel_ntTS, cgemm_small_kernel_nrTS, cgemm_small_kernel_ncTS,
@@ -522,7 +531,9 @@ gotoblas_t TABLE_NAME = {
   cgemm_small_kernel_b0_rnTS, cgemm_small_kernel_b0_rtTS, cgemm_small_kernel_b0_rrTS, cgemm_small_kernel_b0_rcTS,
   cgemm_small_kernel_b0_cnTS, cgemm_small_kernel_b0_ctTS, cgemm_small_kernel_b0_crTS, cgemm_small_kernel_b0_ccTS,
 #endif
+#endif
 
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   ctrsm_kernel_LNTS, ctrsm_kernel_LTTS, ctrsm_kernel_LRTS, ctrsm_kernel_LCTS,
   ctrsm_kernel_RNTS, ctrsm_kernel_RTTS, ctrsm_kernel_RRTS, ctrsm_kernel_RCTS,
 
@@ -535,7 +546,6 @@ gotoblas_t TABLE_NAME = {
 #endif
   ctrsm_ounucopyTS,  ctrsm_ounncopyTS,  ctrsm_outucopyTS,  ctrsm_outncopyTS,
   ctrsm_olnucopyTS,  ctrsm_olnncopyTS,  ctrsm_oltucopyTS,  ctrsm_oltncopyTS,
-#endif
 #endif
 #if (BUILD_COMPLEX)
 
@@ -629,7 +639,7 @@ gotoblas_t TABLE_NAME = {
 #endif
 #endif
 
-#if (BUILD_COMPLEX)
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
 #ifndef NO_LAPACK
   cneg_tcopyTS,
 
@@ -999,7 +1009,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1016,7 +1026,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE== 1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_q = DGEMM_DEFAULT_Q;
 #endif
-#if BUILD_COMPLEX== 1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_q = CGEMM_DEFAULT_Q;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1033,7 +1043,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE==1  || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_r = DGEMM_DEFAULT_R;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_r = CGEMM_DEFAULT_R;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1580,7 +1590,7 @@ static void init_parameter(void) {
 #if  (BUILD_DOUBLE==1) || (BUILD_COMPLEX16)
   TABLE_NAME.dgemm_q = DGEMM_DEFAULT_Q;
 #endif
-#if BUILD_COMPLEX == 1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_q = CGEMM_DEFAULT_Q;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1621,7 +1631,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p =  32 * (l2 >> 7);
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p =  32 * (l2 >> 7);
 #endif
 #if BUILD_COMPLEX16==1
@@ -1645,7 +1655,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p =  48 * (l2 >> 7);
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p =  48 * (l2 >> 7);
 #endif
 #if BUILD_COMPLEX16==1
@@ -1669,7 +1679,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE ==1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = 128;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = 128;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1693,7 +1703,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE ==1  || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p =  28 * (l2 >> 7);
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p =  28 * (l2 >> 7);
 #endif
 #if BUILD_COMPLEX16 == 1
@@ -1717,7 +1727,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE==1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p =  46 * (l2 >> 9) + 8;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p =  46 * (l2 >> 9) + 4;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1741,7 +1751,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE == 1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p =  42 * (l2 >> 9) + 8;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p =  21 * (l2 >> 9) + 4;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1765,7 +1775,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE ==1 || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p =  42 * (l2 >> 9) + 8;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p =  21 * (l2 >> 9) + 4;
 #endif
 #if BUILD_COMPLEX16==1
@@ -1790,7 +1800,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1814,7 +1824,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1838,7 +1848,7 @@ static void init_parameter(void) {
 #if (BUILD_DOUBLE==1) || (BUILD_COMPLEX16)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1862,7 +1872,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1887,7 +1897,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = 112 +  28 * (l2 >> 7);
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = 112 +  28 * (l2 >> 7);
 #endif
 #if BUILD_COMPLEX16
@@ -1911,7 +1921,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1935,7 +1945,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1959,7 +1969,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -1983,7 +1993,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -2008,7 +2018,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -2032,7 +2042,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -2056,7 +2066,7 @@ static void init_parameter(void) {
 #if (BUILD_DOUBLE==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if BUILD_COMPLEX
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if BUILD_COMPLEX16
@@ -2081,7 +2091,7 @@ static void init_parameter(void) {
 #if  (BUILD_DOUBLE==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.dgemm_p = DGEMM_DEFAULT_P;
 #endif
-#if (BUILD_COMPLEX==1)
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = CGEMM_DEFAULT_P;
 #endif
 #if (BUILD_COMPLEX16==1)
@@ -2145,7 +2155,7 @@ static void init_parameter(void) {
             TABLE_NAME.dgemm_p = 512;
             TABLE_NAME.dgemm_q = 512;
 #endif
-#if BUILD_COMPLEX == 1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
             TABLE_NAME.cgemm_p = 160;
             TABLE_NAME.cgemm_q = 480;
 #endif
@@ -2165,7 +2175,7 @@ static void init_parameter(void) {
 #if BUILD_DOUBLE== 1
   TABLE_NAME.dgemm_p = ((TABLE_NAME.dgemm_p + DGEMM_DEFAULT_UNROLL_M - 1)/DGEMM_DEFAULT_UNROLL_M) * DGEMM_DEFAULT_UNROLL_M;
 #endif
-#if BUILD_COMPLEX==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_p = ((TABLE_NAME.cgemm_p + CGEMM_DEFAULT_UNROLL_M - 1)/CGEMM_DEFAULT_UNROLL_M) * CGEMM_DEFAULT_UNROLL_M;
 #endif
 #if BUILD_COMPLEX16==1
@@ -2237,7 +2247,7 @@ static void init_parameter(void) {
 			       ) / (TABLE_NAME.qgemm_q * 16) - 15) & ~15);
 #endif
 
-#if BUILD_COMPLEX ==1
+#if (BUILD_COMPLEX==1) || (BUILD_COMPLEX16==1)
   TABLE_NAME.cgemm_r = (((BUFFER_SIZE -
 			       ((TABLE_NAME.cgemm_p * TABLE_NAME.cgemm_q *  8 + TABLE_NAME.offsetA
 				 + TABLE_NAME.align) & ~TABLE_NAME.align)
